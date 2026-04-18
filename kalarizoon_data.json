@@ -1,0 +1,64 @@
+{
+  "users": [
+    {
+      "name": "KAMOL CCHANDRA DAS",
+      "bkash": "01123456789",
+      "password": "zxcvbnm"
+    }
+  ],
+  "allPosts": [
+    {
+      "id": 1775704922361.2454,
+      "account": "kalaribazar@gmail.com",
+      "platform": "gmail",
+      "fullPassword": "@kamoldas96321@",
+      "password": "@kam****",
+      "timestamp": "2026-04-09T03:22:02.361Z",
+      "userId": "01123456789",
+      "userName": "KAMOL CCHANDRA DAS",
+      "userAvatar": null
+    },
+    {
+      "id": 1775704884281.652,
+      "account": "sd5133523@gmail.com",
+      "platform": "gmail",
+      "fullPassword": "@kamoldas96321@",
+      "password": "@kam****",
+      "timestamp": "2026-04-09T03:21:24.281Z",
+      "userId": "01123456789",
+      "userName": "KAMOL CCHANDRA DAS",
+      "userAvatar": null
+    }
+  ],
+  "userCoins": [
+    [
+      "01123456789",
+      6
+    ]
+  ],
+  "userNotifications": [
+    [
+      "01123456789",
+      []
+    ]
+  ],
+  "userMeta": [
+    [
+      "01123456789",
+      {
+        "joinDate": "2026-04-09T03:20:30.086Z"
+      }
+    ]
+  ],
+  "userWithdrawCodes": [
+    [
+      "01123456789",
+      "012345"
+    ]
+  ],
+  "userReferrals": [],
+  "withdrawalRequests": [],
+  "adminSendHistory": [],
+  "adminNotificationLog": [],
+  "userLastActive": []
+}

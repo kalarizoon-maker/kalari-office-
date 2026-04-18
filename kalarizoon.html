@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>kalarizoon | Professional Platform</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; background: #f0f2f5; min-height: 100vh; padding-bottom: 70px; }
+    
+    /* All elements border-radius 0 */
+    .navbar, .publish-card, .home-card, .input-set, .post-card, .submit-post-btn, .copy-icon,
+    .post-action-btn, .create-post-card, .status-panel, .notifications-dropdown, .circle-badge, .remove-set-btn,
+    .notification-bell, .coin-box, .bottom-nav, .bottom-nav-btn, .auth-card, .auth-btn, .history-btn, 
+    .icon-btn, .mail-menu, .coin-page, .edit-post-modal, .freefire-toast, .contact-card, .contact-btn,
+    .logout-btn-new, .download-card, .download-btn, .profile-edit-icon, .withdraw-modal, .send-money-modal,
+    .admin-page, .ai-update-modal, .user-list-item, .profile-view-modal, .copy-code-btn, .share-btn,
+    .page-control-card, .toggle-switch, .toggle-slider, .lang-selector, .post-card {
+      border-radius: 0px !important;
+    }
+    
+    .avatar, .post-avatar, .profile-avatar-upload, .profile-avatar-upload img, .avatar img {
+      border-radius: 50% !important;
+    }
+    
+    /* Navbar */
+    .navbar {
+      background: #ffffff;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+      padding: 0.8rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .logo-section { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+    .brand-logo { width: 44px; height: 44px; background: linear-gradient(135deg, #2563eb, #1d4ed8); display: flex; align-items: center; justify-content: center; color: white; font-weight: 800; font-size: 1.3rem; }
+    .logo .brand-name { font-size: 1.6rem; font-weight: 900; color: #000000; }
+    .nav-center { flex: 1; display: flex; justify-content: center; }
+    .coin-box { background: #f1f5f9; padding: 0 1.2rem; height: 42px; display: inline-flex; align-items: center; gap: 8px; border: 1px solid #e2e8f0; cursor: pointer; }
+    .coin-box i { color: #f59e0b; }
+    .coin-amount { font-weight: 700; color: #1e293b; font-family: monospace; }
+    .nav-right { display: flex; align-items: center; gap: 0.8rem; }
+    .icon-btn { background: #f1f5f9; border: 1px solid #e2e8f0; width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: #475569; font-size: 1.2rem; transition: all 0.2s; }
+    .icon-btn:hover { background: #e2e8f0; transform: translateY(-1px); }
+    .notification-bell { position: relative; cursor: pointer; background: #f1f5f9; width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; border: 1px solid #e2e8f0; }
+    .badge-count { position: absolute; top: -4px; right: -4px; background: #ef4444; color: white; font-size: 0.65rem; min-width: 18px; height: 18px; display: flex; align-items: center; justify-content: center; padding: 0 4px; border: 2px solid white; border-radius: 10px !important; }
+    
+    /* Dropdowns */
+    .notifications-dropdown, .mail-menu {
+      position: absolute;
+      top: 70px;
+      right: 2rem;
+      width: 380px;
+      background: #ffffff;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.2);
+      z-index: 200;
+      display: none;
+      flex-direction: column;
+      max-height: 450px;
+      overflow: hidden;
+    }
+    .notifications-dropdown.show, .mail-menu.show { display: flex; }
+    .notif-header, .mail-header { padding: 1rem 1.2rem; border-bottom: 1px solid #e4e6e9; font-weight: 700; font-size: 1.1rem; display: flex; justify-content: space-between; background: #fff; flex-shrink: 0; }
+    .notif-list, .mail-list { overflow-y: auto; max-height: 380px; background: #ffffff; }
+    .notif-item, .mail-item { padding: 0.9rem 1.2rem; border-bottom: 1px solid #f0f2f5; display: flex; gap: 12px; cursor: pointer; transition: background 0.2s; }
+    .notif-item:hover, .mail-item:hover { background: #f8f9fa; }
+    
+    /* Coin Page */
+    .coin-page {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 90%;
+      max-width: 500px;
+      background: white;
+      box-shadow: 0 20px 35px rgba(0,0,0,0.2);
+      z-index: 300;
+      display: none;
+      flex-direction: column;
+      border: 1px solid #e2e8f0;
+    }
+    .coin-page.show { display: flex; }
+    .coin-page-header { display: flex; justify-content: space-between; padding: 1rem; border-bottom: 1px solid #eef2f6; font-weight: bold; }
+    .coin-page-content { padding: 1.5rem; text-align: center; }
+    .coin-balance-large { font-size: 3rem; font-weight: 800; color: #2563eb; margin-top: 0.5rem; }
+    .coin-action-buttons { display: flex; gap: 1rem; margin-top: 1rem; justify-content: center; }
+    .coin-action-btn { background: #1e293b; color: white; border: none; padding: 0.6rem 1.2rem; cursor: pointer; font-weight: 600; flex: 1; transition: all 0.2s; }
+    .coin-action-btn:hover { background: #0f172a; transform: translateY(-1px); }
+    
+    /* Main Container */
+    .main-container { max-width: 800px; margin: 2rem auto; padding: 0 1rem; }
+    
+    /* Toast */
+    .freefire-toast {
+      position: fixed;
+      top: 100px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(135deg, #1e2a3a, #0f172a);
+      color: #ffd966;
+      padding: 1rem 2rem;
+      font-weight: bold;
+      font-size: 1.2rem;
+      text-align: center;
+      z-index: 2000;
+      box-shadow: 0 0 30px rgba(255, 200, 0, 0.6);
+      border: 2px solid #ffd966;
+      animation: slideDown 0.3s ease, fadeOut 2s ease forwards;
+      white-space: nowrap;
+    }
+    @keyframes slideDown { 0% { transform: translateX(-50%) translateY(-100px); opacity: 0; } 100% { transform: translateX(-50%) translateY(0); opacity: 1; } }
+    @keyframes fadeOut { 0% { opacity: 1; } 70% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
+    
+    /* Publish Card */
+    .publish-card { background: #ffffff; box-shadow: 0 1px 3px rgba(0,0,0,0.05); margin-bottom: 1.5rem; }
+    .publish-header-line { display: flex; justify-content: space-between; align-items: center; padding: 1rem 1.5rem; border-bottom: 1px solid #eef2f6; flex-wrap: wrap; gap: 0.8rem; }
+    .create-post-title-small { font-size: 1rem; font-weight: 600; color: #0f172a; display: flex; align-items: center; gap: 8px; }
+    .input-sets-container { padding: 1rem 1.5rem; display: flex; flex-direction: column; gap: 1.5rem; }
+    .input-set { position: relative; border: 1px solid #e2e8f0; padding: 1.2rem 1rem 1rem 1rem; background: #fefefe; }
+    .circle-badge { position: absolute; top: -14px; left: 20px; width: 32px; height: 32px; background: #e5e7eb; color: #1e293b; display: flex; align-items: center; justify-content: center; font-weight: 700; border: 2px solid #ffffff; }
+    .remove-set-btn { position: absolute; top: -10px; right: 12px; background: #fff; border: 1px solid #e2e8f0; color: #dc2626; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s; }
+    .submit-post-btn { margin: 0.5rem 1.5rem 1.5rem; width: calc(100% - 3rem); background: #1e293b; border: none; padding: 0.9rem; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; color: white; transition: all 0.2s; }
+    .submit-post-btn:hover { background: #0f172a; transform: translateY(-2px); box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+    .status-panel { margin: 0.8rem 1.5rem 1.5rem; background: #f8fafc; padding: 0.7rem 1rem; font-size: 0.8rem; display: flex; gap: 10px; border-left: 3px solid #2563eb; }
+    
+    /* Auth Card */
+    .auth-card { max-width: 400px; width: 90%; margin: 2rem auto; background: white; padding: 2rem; border: 1px solid #e2e8f0; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+    .auth-card h2 { text-align: center; margin-bottom: 1.5rem; }
+    .auth-card input, .auth-card select { width: 100%; padding: 0.8rem; margin-bottom: 1rem; border: 1px solid #e2e8f0; font-size: 0.95rem; outline: none; background: white; }
+    .auth-btn { background: #2563eb; color: white; border: none; padding: 0.8rem; font-weight: 600; cursor: pointer; font-size: 1rem; width: 100%; transition: all 0.2s; }
+    .auth-btn:hover { background: #1d4ed8; transform: translateY(-1px); }
+    .auth-switch { text-align: center; margin-top: 1rem; font-size: 0.85rem; color: #64748b; cursor: pointer; }
+    .auth-switch span { color: #2563eb; font-weight: 600; }
+    
+    /* Bottom Nav */
+    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: #ffffff; display: flex; justify-content: space-around; padding: 10px 20px; box-shadow: 0 -2px 10px rgba(0,0,0,0.08); border-top: 1px solid #e2e8f0; z-index: 99; }
+    .bottom-nav-btn { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; background: transparent; border: none; padding: 8px 0; cursor: pointer; color: #64748b; font-size: 0.75rem; transition: all 0.2s; }
+    .bottom-nav-btn i { font-size: 1.3rem; }
+    .bottom-nav-btn.active { color: #2563eb; }
+    
+    /* Post Card */
+    .post-card { background: white; margin-bottom: 1rem; border: 1px solid #e2e8f0; overflow: hidden; transition: all 0.2s; width: 100%; height: auto; }
+    .post-card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+    .post-header { padding: 1rem 1.2rem; display: flex; gap: 0.8rem; align-items: center; border-bottom: 1px solid #eef2f6; }
+    .post-avatar { width: 44px; height: 44px; background: #2563eb; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; overflow: hidden; flex-shrink: 0; }
+    .post-info { flex: 1; }
+    .post-account-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+    .post-label { font-weight: 700; font-size: 0.8rem; color: #475569; }
+    .post-value { font-family: monospace; font-size: 0.9rem; color: #0f172a; word-break: break-all; }
+    .post-meta { font-size: 0.7rem; color: #64748b; margin-top: 6px; display: flex; gap: 12px; align-items: center; }
+    .edit-icon { background: #f59e0b; color: white; border: none; padding: 4px 8px; cursor: pointer; font-size: 0.7rem; margin-left: 8px; transition: all 0.2s; }
+    .edit-icon:hover { background: #d97706; transform: scale(1.02); }
+    
+    /* Create Post Card */
+    .create-post-card { background: white; padding: 1rem 1.2rem; margin-bottom: 1rem; display: flex; gap: 1rem; cursor: pointer; border: 1px solid #e2e8f0; align-items: center; transition: all 0.2s; }
+    .create-post-card:hover { background: #fafcff; transform: translateY(-2px); box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    .avatar { width: 48px; height: 48px; background: #2563eb; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 1.2rem; overflow: hidden; }
+    .create-post-input { flex: 1; background: #f1f5f9; padding: 0.8rem 1rem; color: #64748b; font-size: 0.95rem; transition: all 0.2s; }
+    .create-post-card:hover .create-post-input { background: #e2e8f0; color: #1e293b; }
+    
+    /* History Header */
+    .history-header { display: flex; justify-content: space-between; align-items: center; padding: 1rem 1.2rem; background: #fff; border-bottom: 1px solid #e2e8f0; flex-wrap: wrap; gap: 10px; }
+    .history-buttons { display: flex; gap: 10px; }
+    .history-btn { background: #f1f5f9; border: 1px solid #e2e8f0; padding: 0.5rem 1rem; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+    .history-btn:hover { background: #e2e8f0; transform: translateY(-1px); }
+    .history-btn.active { background: #d1d5db !important; border-color: #9ca3af !important; color: #1f2937 !important; }
+    
+    /* Profile Page */
+    .profile-stats-grid { display: flex; justify-content: space-around; background: #f8fafc; padding: 1rem; margin: 1rem 0; border: 1px solid #e2e8f0; flex-wrap: wrap; gap: 1rem; }
+    .stat-card { text-align: center; min-width: 70px; }
+    .stat-number { font-size: 1.6rem; font-weight: 800; color: #2563eb; }
+    .profile-avatar-upload { width: 100px; height: 100px; margin: 0 auto 1rem; cursor: pointer; position: relative; background: #eef2ff; display: flex; align-items: center; justify-content: center; overflow: hidden; border: 2px solid #2563eb; }
+    .avatar-placeholder { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; color: #2563eb; background: #e0e7ff; }
+    .withdrawal-code-section { background: #f8fafc; padding: 1rem; margin-top: 1rem; border: 1px solid #e2e8f0; text-align: center; }
+    .withdrawal-code-display { font-family: monospace; font-size: 1.5rem; font-weight: 700; letter-spacing: 4px; color: #2563eb; margin: 0.5rem 0; }
+    .copy-code-btn { background: #f1f5f9; border: 1px solid #e2e8f0; padding: 0.5rem 1rem; cursor: pointer; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; transition: all 0.2s; }
+    .logout-btn-new { background: #1e293b; border: none; padding: 0.9rem; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; margin-top: 1rem; color: white; transition: all 0.2s; }
+    .logout-btn-new:hover { background: #0f172a; transform: translateY(-2px); }
+    
+    /* Users Page */
+    .users-container { padding: 1rem; background: white; border: 1px solid #e2e8f0; }
+    .users-search-bar { display: flex; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+    .users-search-bar input { flex: 1; padding: 0.8rem; border: 1px solid #e2e8f0; font-size: 1rem; outline: none; }
+    .users-search-bar button { padding: 0.8rem 1.5rem; background: #2563eb; color: white; border: none; cursor: pointer; font-weight: 600; }
+    .users-list { display: flex; flex-direction: column; gap: 0.8rem; max-height: 500px; overflow-y: auto; }
+    .user-list-item { display: flex; align-items: center; gap: 1rem; padding: 1rem; border: 1px solid #e2e8f0; background: #fafcff; }
+    .user-list-avatar { width: 55px; height: 55px; background: #2563eb; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.5rem; font-weight: bold; overflow: hidden; flex-shrink: 0; border-radius: 50% !important; }
+    .user-list-info { flex: 1; }
+    .user-list-btn { padding: 0.5rem 1rem; background: #2563eb; color: white; border: none; cursor: pointer; font-weight: 600; }
+    
+    /* Modals */
+    .edit-post-modal, .withdraw-modal, .send-money-modal, .profile-view-modal {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: white;
+      padding: 1.5rem;
+      width: 450px;
+      max-width: 90%;
+      z-index: 400;
+      box-shadow: 0 20px 35px rgba(0,0,0,0.2);
+      border: 1px solid #e2e8f0;
+      display: none;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .edit-post-modal.show, .withdraw-modal.show, .send-money-modal.show, .profile-view-modal.show { display: flex; }
+    .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 399; display: none; }
+    .modal-overlay.show { display: block; }
+    
+    /* Admin Panel */
+    .admin-page-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: #f0f2f5;
+      z-index: 1000;
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .admin-page-container.show { display: flex; }
+    .admin-navbar { background: #0f172a; color: white; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .admin-nav-links { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .admin-nav-link { background: transparent; border: none; color: #94a3b8; padding: 0.5rem 1rem; cursor: pointer; font-weight: 600; }
+    .admin-nav-link.active { color: white; background: #2563eb; }
+    .close-admin-btn { background: #dc2626; color: white; border: none; padding: 0.5rem 1rem; cursor: pointer; font-weight: 600; }
+    .admin-page-content { flex: 1; overflow-y: auto; padding: 2rem; max-width: 1200px; margin: 0 auto; width: 100%; }
+    .admin-page-card { background: white; border: 1px solid #e2e8f0; padding: 1.5rem; margin-bottom: 1.5rem; }
+    .admin-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    .admin-table th, .admin-table td { border: 1px solid #e2e8f0; padding: 10px; text-align: left; }
+    .admin-table th { background: #f8fafc; }
+    .admin-btn-sm { background: #2563eb; color: white; border: none; padding: 6px 12px; cursor: pointer; margin: 0 2px; }
+    .admin-btn-sm.danger { background: #dc2626; }
+    .admin-btn-sm.warning { background: #f59e0b; }
+    .admin-btn-sm.success { background: #10b981; }
+    
+    /* Input Set Styles */
+    .input-row { margin-bottom: 1rem; }
+    .input-label { display: flex; gap: 8px; margin-bottom: 0.5rem; font-weight: 600; font-size: 0.7rem; color: #475569; text-transform: uppercase; }
+    .input-wrapper input { width: 100%; padding: 0.7rem 0; border: none; border-bottom: 1.5px solid #e2e8f0; outline: none; background: transparent; }
+    .input-wrapper input:focus { border-bottom-color: #2563eb; }
+    .password-wrapper { position: relative; }
+    .toggle-pwd-btn { position: absolute; right: 0; bottom: 8px; background: transparent; border: none; cursor: pointer; color: #94a3b8; }
+    .error-msg { font-size: 0.65rem; margin-top: 0.4rem; display: flex; gap: 5px; color: #dc2626; display: none; align-items: center; }
+    .set-inline-buttons { display: flex; gap: 0.5rem; margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 1px dashed #e2e8f0; flex-wrap: wrap; }
+    .set-inline-btn { padding: 0.3rem 0.8rem; font-size: 0.7rem; font-weight: 500; background: #f8fafc; border: 1px solid #e2e8f0; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; transition: all 0.2s; }
+    .set-inline-btn:hover { background: #e2e8f0; transform: translateY(-1px); }
+    .set-inline-btn.active { background: #e5e7eb; border-color: #94a3b8; }
+    .set-inline-btn.add-set-btn { background: #10b981; color: white; border-color: #10b981; }
+    .empty-state-centered { text-align: center; padding: 3rem 1.5rem; color: #64748b; background: #ffffff; border: 1px solid #e2e8f0; }
+    
+    .hidden { display: none; }
+    
+    @media (max-width: 640px) {
+      .navbar { padding: 0.8rem 1rem; }
+      .freefire-toast { white-space: normal; width: 90%; font-size: 1rem; }
+      .notifications-dropdown, .mail-menu { right: 1rem; left: 1rem; width: auto; }
+      .admin-navbar { flex-direction: column; text-align: center; }
+      .admin-page-content { padding: 1rem; }
+      .edit-post-modal, .withdraw-modal, .send-money-modal { width: 95%; }
+    }
+  </style>
+</head>
+<body>
+<div class="navbar">
+  <div class="logo-section" id="logoHomeBtn"><div class="brand-logo"><i class="fas fa-bolt"></i></div><div class="logo"><span class="brand-name">kalarizoon</span></div></div>
+  <div class="nav-center"><div class="coin-box" id="coinBoxBtn"><i class="fas fa-coins"></i><span class="coin-amount" id="coinAmount">00.0</span><span class="coin-label">FWC</span></div></div>
+  <div class="nav-right"><button class="icon-btn publish-btn-top" id="topPublishBtn"><i class="fas fa-plus-circle"></i></button><div class="icon-btn" id="mailIconBtn"><i class="fas fa-envelope"></i></div><div class="notification-bell" id="notificationBell"><i class="far fa-bell"></i><span id="notifBadge" class="badge-count" style="display: none;">0</span></div></div>
+</div>
+
+<div id="mailMenu" class="mail-menu"><div class="mail-header"><i class="fas fa-envelope"></i> Messages</div><div class="mail-list" id="mailList"><div class="mail-empty">📭 No new messages</div></div></div>
+<div id="coinPage" class="coin-page"><div class="coin-page-header"><span><i class="fas fa-coins"></i> kalarizoon Coins</span><span class="close-coin-btn" id="closeCoinBtn"><i class="fas fa-times"></i></span></div><div class="coin-page-content"><div>Your Balance</div><div class="coin-balance-large" id="coinPageAmount">0.0</div><div class="coin-action-buttons"><button class="coin-action-btn" id="withdrawCoinBtn"><i class="fas fa-money-bill-wave"></i> Withdraw</button><button class="coin-action-btn" id="sendMoneyCoinBtn"><i class="fas fa-paper-plane"></i> Send Money</button></div></div></div>
+<div id="notificationsDropdown" class="notifications-dropdown"><div class="notif-header"><span><i class="fas fa-bell"></i> Notifications</span><span id="clearNotifBtn">Clear all</span></div><div id="notifListContainer" class="notif-list"></div></div>
+
+<div id="editModal" class="edit-post-modal"><h3>Edit Post</h3><input type="text" id="editAccount" placeholder="Account"><input type="text" id="editPassword" placeholder="Password"><button id="saveEditBtn" class="auth-btn">Save Changes</button><button id="closeEditBtn" class="auth-btn" style="background:#6c757d;">Cancel</button></div>
+<div id="withdrawModal" class="withdraw-modal"><h3>Withdraw Money</h3><input type="number" id="withdrawAmount" placeholder="Amount (FWC)" min="1"><input type="text" id="withdrawCode" placeholder="6-digit code" maxlength="6"><button id="confirmWithdrawBtn" class="auth-btn">Request Withdrawal</button><button id="closeWithdrawBtn" class="auth-btn" style="background:#6c757d;">Cancel</button></div>
+<div id="sendMoneyModal" class="send-money-modal"><h3>Send Money</h3><input type="text" id="sendToBkash" placeholder="Receiver Number"><input type="number" id="sendAmount" placeholder="Amount (FWC)" min="1"><button id="confirmSendBtn" class="auth-btn">Send Money</button><button id="closeSendBtn" class="auth-btn" style="background:#6c757d;">Cancel</button></div>
+<div id="modalOverlay" class="modal-overlay"></div>
+<div id="profileViewModal" class="profile-view-modal"><h3>User Profile</h3><div id="profileViewContent"></div><button id="closeProfileViewBtn" class="auth-btn" style="background:#6c757d;">Close</button></div>
+
+<div class="main-container">
+  <div id="loginPage" class="auth-card"><h2>Login to kalarizoon</h2><input type="text" id="loginEmail" placeholder="Email or Number"><input type="password" id="loginPassword" placeholder="Password"><div id="loginError" style="color:#dc2626;font-size:0.8rem;"></div><button class="auth-btn" id="loginBtn">Login</button><div class="auth-switch" id="gotoSignupBtn">No account? <span>Create Account</span></div></div>
+  
+  <div id="signupPage" class="auth-card hidden"><h2>Create Account</h2><input type="text" id="signupName" placeholder="Full Name"><input type="email" id="signupEmail" placeholder="Email Address"><select id="signupNumberType"><option value="bkash">Bkash</option><option value="nagad">Nagad</option></select><input type="text" id="signupNumber" placeholder="01XXXXXXXXX (11 digits)"><input type="password" id="signupPassword" placeholder="Password"><div class="withdrawal-code-section"><strong>Withdrawal Code (6 digits)</strong><input type="text" id="signupWithdrawCode" maxlength="6" placeholder="Enter 6-digit code" style="text-align:center;"></div><input type="text" id="signupReferral" placeholder="Referral Code (optional)"><div id="signupError" style="color:#dc2626;"></div><button class="auth-btn" id="signupBtn">Sign Up</button><div class="auth-switch" id="gotoLoginBtn">Already have account? <span>Login</span></div></div>
+  
+  <div id="appContent" class="hidden">
+    <div class="publish-card" id="publishPage"><div class="publish-header-line"><div class="create-post-title-small"><i class="fas fa-pen-fancy"></i> CREATE POST</div></div><div id="inputSetsContainer" class="input-sets-container"></div><button class="submit-post-btn" id="submitPostBtn"><i class="fas fa-paper-plane"></i> PUBLISH NOW</button><div id="publishStatus" class="status-panel"><i class="fas fa-info-circle"></i><span>Gmail: 3 BDT | Instagram: 4 BDT</span></div></div>
+    
+    <div id="homePage" class="home-card hidden"><div class="create-post-card" id="createPostCard"><div class="avatar" id="homeAvatar"><i class="fas fa-user"></i></div><div class="create-post-input">Share your account details...</div></div><div id="postsFeed"><div class="empty-state-centered">No posts in last 24 hours</div></div></div>
+    
+    <div id="historyPage" class="home-card hidden"><div class="history-header"><h2><i class="fas fa-history"></i> Post History</h2><div class="history-buttons"><button class="history-btn" id="myHistoryBtn">My History</button><button class="history-btn" id="allHistoryBtn">All Posts</button></div></div><div id="historyFeed"><div class="empty-state-centered">No posts yet</div></div></div>
+    
+    <div id="profilePage" class="home-card hidden"><div style="padding:1.5rem;text-align:center;"><div class="profile-avatar-upload" id="avatarUploadContainer"><div id="profileAvatarPreview" class="avatar-placeholder"><i class="fas fa-user"></i></div></div><div class="profile-edit-icon" id="editProfileIconBtn" style="cursor:pointer;margin-top:-30px;margin-left:70px;background:#2563eb;color:white;width:30px;height:30px;display:flex;align-items:center;justify-content:center;border-radius:50%!important;"><i class="fas fa-camera"></i></div><input type="file" id="avatarInput" style="display:none"><h2 id="profileName">User</h2><p id="profileEmail"></p><p id="profileBkash"></p><div class="withdrawal-code-section"><strong>Your Withdrawal Code</strong><div class="withdrawal-code-display" id="profileWithdrawCodeDisplay">------</div><button class="copy-code-btn" id="copyWithdrawCodeBtn"><i class="fas fa-copy"></i> Copy Code</button></div><div class="profile-stats-grid"><div class="stat-card"><div class="stat-number" id="profileTotalPosts">0</div><div class="stat-label">Total Posts</div></div><div class="stat-card"><div class="stat-number" id="profileEarnedCoins">0</div><div class="stat-label">Earned Coins</div></div></div><div style="background:#f8fafc;padding:1rem;"><div style="display:flex;justify-content:space-between;"><span>Total Coins</span><strong id="profileCoinAmount">0</strong></div></div><button class="logout-btn-new" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</button></div></div>
+    
+    <div id="usersPage" class="home-card hidden"><div class="users-container"><h3><i class="fas fa-users"></i> All Users</h3><div class="users-search-bar"><input type="text" id="searchUserInput" placeholder="Search by name or number..."><button id="searchUserBtn"><i class="fas fa-search"></i> Search</button></div><div id="usersListContainer" class="users-list"></div></div></div>
+  </div>
+</div>
+
+<div class="bottom-nav"><button class="bottom-nav-btn" id="bottomHomeBtn"><i class="fas fa-home"></i><span>Home</span></button><button class="bottom-nav-btn" id="bottomHistoryBtn"><i class="fas fa-history"></i><span>History</span></button><button class="bottom-nav-btn" id="bottomProfileBtn"><i class="fas fa-user"></i><span>Profile</span></button><button class="bottom-nav-btn" id="bottomUsersBtn"><i class="fas fa-users"></i><span>Users</span></button></div>
+
+<div id="adminPageContainer" class="admin-page-container"><div class="admin-navbar"><h2><i class="fas fa-user-shield"></i> Admin Panel</h2><div class="admin-nav-links"><button class="admin-nav-link active" data-admin-page="home">Home</button><button class="admin-nav-link" data-admin-page="users">Users</button><button class="admin-nav-link" data-admin-page="userposts">Posts</button><button class="admin-nav-link" data-admin-page="withdrawals">Withdrawals</button><button class="admin-nav-link" data-admin-page="sendmoney">Send Money</button><button class="admin-nav-link" data-admin-page="notifications">Notifications</button></div><button class="close-admin-btn" id="closeAdminPageBtn">Close</button></div><div class="admin-page-content" id="adminPageContent"><div id="adminHomePage" class="admin-page-card"><h3>Dashboard Overview</h3><div id="adminStats"></div></div><div id="adminUsersPage" class="admin-page-card" style="display:none;"><h3>User Management</h3><div id="adminUsersList"></div></div><div id="adminUserPostsPage" class="admin-page-card" style="display:none;"><h3>All Posts</h3><div id="adminPostsList"></div></div><div id="adminWithdrawalsPage" class="admin-page-card" style="display:none;"><h3>Withdrawal Requests</h3><div id="withdrawalsList"></div></div><div id="adminSendMoneyPage" class="admin-page-card" style="display:none;"><h3>Send Money to Users</h3><div><input type="text" id="adminSendBkash" placeholder="User Number"><input type="number" id="adminSendAmount" placeholder="Amount (FWC)"><button onclick="adminSendMoneyToUser()" class="admin-btn-sm success">Send</button></div></div><div id="adminNotificationsPage" class="admin-page-card" style="display:none;"><h3>Send Notification</h3><div><input type="text" id="adminNotifBkash" placeholder="Specific Number (leave empty for all)"><textarea id="adminNotifMessage" rows="3" placeholder="Message"></textarea><button onclick="adminSendNotification()" class="admin-btn-sm success">Send</button></div></div></div></div>
+
+<script>
+// ==================== API CONFIGURATION ====================
+const API_URL = 'http://localhost:5000/api';
+let token = localStorage.getItem('token');
+let currentUser = null;
+
+// Global variables
+let allPosts = [], userNotifications = [], userCoins = 0, userWithdrawCode = '';
+let historyViewMode = 'my', nextSetId = 1, editingPostId = null;
+const MAX_SETS = 50;
+
+// ==================== HELPER FUNCTIONS ====================
+function formatNumber(num) { return num.toFixed(1); }
+function escapeHtml(str) { if(!str) return ''; return str.replace(/[&<>]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[m])); }
+function showToast(msg, err=false) { 
+  const t=document.createElement('div'); 
+  t.className='freefire-toast'; 
+  t.innerHTML = `<i class="fas fa-crown"></i> ${msg}`; 
+  document.body.appendChild(t); 
+  setTimeout(()=>t.remove(),2000); 
+}
+function getTimeAgo(date) { 
+  const s=Math.floor((new Date()-new Date(date))/1000); 
+  if(s<60) return 'just now'; 
+  if(s<3600) return `${Math.floor(s/60)}m ago`; 
+  if(s<86400) return `${Math.floor(s/3600)}h ago`; 
+  return `${Math.floor(s/86400)}d ago`; 
+}
+
+// ==================== API CALLS ====================
+async function apiCall(endpoint, method, data) {
+  try {
+    const headers = { 'Content-Type': 'application/json' };
+    if (token) headers['Authorization'] = token;
+    
+    const response = await fetch(`${API_URL}${endpoint}`, {
+      method: method,
+      headers: headers,
+      body: data ? JSON.stringify(data) : undefined
+    });
+    return await response.json();
+  } catch (error) {
+    console.error('API Error:', error);
+    return { success: false, message: 'Network error' };
+  }
+}
+
+// ==================== AUTH FUNCTIONS ====================
+async function signup() {
+  const name = document.getElementById('signupName').value.trim();
+  const email = document.getElementById('signupEmail').value.trim();
+  const numberType = document.getElementById('signupNumberType').value;
+  const bkash = document.getElementById('signupNumber').value.trim();
+  const password = document.getElementById('signupPassword').value;
+  const withdrawCode = document.getElementById('signupWithdrawCode').value.trim();
+  const referralCode = document.getElementById('signupReferral').value.trim();
+  const err = document.getElementById('signupError');
+  
+  if(!name || !email || !bkash || !password) { err.textContent='All fields required'; return; }
+  if(!/^01[0-9]{9}$/.test(bkash)) { err.textContent='Invalid number (01XXXXXXXXX)'; return; }
+  if(password.length<6) { err.textContent='Password min 6 chars'; return; }
+  if(!withdrawCode || withdrawCode.length !== 6) { err.textContent='6-digit withdrawal code required'; return; }
+  
+  const result = await apiCall('/signup', 'POST', { name, email, bkash, password, withdrawCode, referralCode, numberType });
+  
+  if(result.success) {
+    token = result.token;
+    localStorage.setItem('token', token);
+    currentUser = result.user;
+    showToast('✅ Account created successfully!');
+    await loadUserData();
+    showApp();
+  } else {
+    err.textContent = result.message;
+  }
+}
+
+async function login() {
+  const email = document.getElementById('loginEmail').value.trim();
+  const password = document.getElementById('loginPassword').value;
+  const err = document.getElementById('loginError');
+  
+  if(!email || !password) { err.textContent='All fields required'; return; }
+  
+  const result = await apiCall('/login', 'POST', { email, password });
+  
+  if(result.success) {
+    token = result.token;
+    localStorage.setItem('token', token);
+    currentUser = result.user;
+    showToast(`Welcome, ${currentUser.name}!`);
+    await loadUserData();
+    showApp();
+  } else {
+    err.textContent = result.message;
+  }
+}
+
+async function loadUserData() {
+  if(!token) return;
+  
+  // Load posts
+  const postsResult = await apiCall('/posts', 'GET');
+  if(postsResult.success) allPosts = postsResult.posts;
+  
+  // Load notifications
+  if(currentUser) {
+    const notifResult = await apiCall(`/notifications/${currentUser.bkash}`, 'GET');
+    if(notifResult.success) userNotifications = notifResult.notifications;
+    
+    const userResult = await apiCall(`/users`, 'GET');
+    if(userResult.success) {
+      const user = userResult.users.find(u => u.bkash === currentUser.bkash);
+      if(user) {
+        userCoins = user.coins || 0;
+        userWithdrawCode = user.withdrawCode || '------';
+        currentUser.name = user.name;
+        currentUser.email = user.email;
+      }
+    }
+  }
+  
+  updateCoinDisplay();
+  updateNotifUI();
+  updateBellBadge();
+  renderAllFeeds();
+}
+
+async function createPost(account, password, platform) {
+  const result = await apiCall('/posts', 'POST', {
+    account, platform, fullPassword: password,
+    password: password.substring(0,4)+'****',
+    userId: currentUser.bkash,
+    userName: currentUser.name,
+    userAvatar: localStorage.getItem(`avatar_${currentUser.bkash}`) || '',
+    token: token
+  });
+  
+  if(result.success) {
+    await loadUserData();
+    showToast(`✅ Post successful! +${result.reward} BDT`);
+    return true;
+  }
+  return false;
+}
+
+async function updatePost(postId, account, fullPassword) {
+  const result = await apiCall(`/posts/${postId}`, 'PUT', { account, fullPassword });
+  if(result.success) {
+    await loadUserData();
+    showToast('Post updated!');
+    return true;
+  }
+  return false;
+}
+
+async function deletePostFromHistory(postId) {
+  const result = await apiCall(`/posts/${postId}`, 'DELETE');
+  if(result.success) {
+    await loadUserData();
+    showToast('Post deleted');
+    return true;
+  }
+  return false;
+}
+
+async function withdrawMoneyRequest(amount, code) {
+  const result = await apiCall('/withdrawals', 'POST', {
+    userName: currentUser.name,
+    userBkash: currentUser.bkash,
+    amount, code
+  });
+  if(result.success) {
+    await loadUserData();
+    showToast('Withdrawal request sent!');
+    return true;
+  }
+  return false;
+}
+
+async function sendMoneyToUser(toNumber, amount) {
+  // First deduct from sender
+  const result = await apiCall(`/users/${currentUser.bkash}/coins`, 'POST', { amount: amount, action: 'remove' });
+  if(result.success) {
+    // Add to receiver
+    await apiCall(`/users/${toNumber}/coins`, 'POST', { amount: amount, action: 'add' });
+    await loadUserData();
+    showToast(`${amount} FWC sent to ${toNumber}`);
+    return true;
+  }
+  return false;
+}
+
+async function adminAddCoins(bkash, amount) {
+  await apiCall(`/users/${bkash}/coins`, 'POST', { amount, action: 'add' });
+  refreshAdminPages();
+  showToast(`Added ${amount} coins`);
+}
+
+async function adminRemoveCoins(bkash, amount) {
+  await apiCall(`/users/${bkash}/coins`, 'POST', { amount, action: 'remove' });
+  refreshAdminPages();
+  showToast(`Removed ${amount} coins`);
+}
+
+async function adminDeleteUser(bkash) {
+  if(confirm('Delete user?')) {
+    await apiCall(`/users/${bkash}`, 'DELETE');
+    refreshAdminPages();
+    if(currentUser && currentUser.bkash === bkash) logout();
+    showToast('User deleted');
+  }
+}
+
+async function adminSendMoneyToUser() {
+  const toBkash = document.getElementById('adminSendBkash').value.trim();
+  const amount = parseFloat(document.getElementById('adminSendAmount').value);
+  if(!toBkash || !amount) { showToast('All fields required', true); return; }
+  const result = await apiCall('/admin/send-money', 'POST', { toBkash, amount });
+  if(result.success) {
+    showToast(`${amount} FWC sent to ${toBkash}`);
+    refreshAdminPages();
+  }
+}
+
+async function adminSendNotification() {
+  const target = document.getElementById('adminNotifBkash').value.trim();
+  const message = document.getElementById('adminNotifMessage').value.trim();
+  if(!message) { showToast('Enter message', true); return; }
+  const result = await apiCall('/notifications/send', 'POST', { target, message });
+  if(result.success) {
+    showToast('Notification sent');
+    refreshAdminPages();
+  }
+}
+
+async function markWithdrawalComplete(id) {
+  const result = await apiCall(`/withdrawals/${id}/complete`, 'PUT');
+  if(result.success) {
+    refreshAdminPages();
+    showToast('Withdrawal completed');
+  }
+}
+
+// ==================== RENDER FUNCTIONS ====================
+function renderAllFeeds() { renderHomeFeed(); renderHistoryFeed(); updateProfileStats(); }
+
+function renderHomeFeed() {
+  const fd = document.getElementById('postsFeed');
+  const todayPosts = allPosts.filter(p => new Date(p.timestamp) >= new Date(Date.now() - 24*60*60*1000));
+  if(todayPosts.length===0) { fd.innerHTML='<div class="empty-state-centered">📭 No posts in last 24 hours</div>'; return; }
+  fd.innerHTML = todayPosts.map(p => `<div class="post-card"><div class="post-header"><div class="post-avatar"><i class="fas fa-user"></i></div><div class="post-info"><div><strong>${escapeHtml(p.userName)}</strong><br><small>${p.platform === 'gmail' ? '📧 Gmail' : '📸 Instagram'}: ${escapeHtml(p.account)}</small><br><small>🔒 ${escapeHtml(p.password)}</small><div class="post-meta">${getTimeAgo(new Date(p.timestamp))}</div></div></div></div></div>`).join('');
+}
+
+function renderHistoryFeed() {
+  const hd = document.getElementById('historyFeed');
+  let displayPosts = historyViewMode === 'my' ? allPosts.filter(p => p.userId === currentUser?.bkash && new Date(p.timestamp) >= new Date(Date.now() - 7*24*60*60*1000)) : allPosts.filter(p => p.userId === currentUser?.bkash);
+  if(displayPosts.length===0) { hd.innerHTML='<div class="empty-state-centered">📭 No posts yet</div>'; return; }
+  hd.innerHTML = displayPosts.map(p => `<div class="post-card"><div class="post-header"><div class="post-avatar"><i class="fas fa-user"></i></div><div class="post-info"><div><strong>${escapeHtml(p.userName)}</strong><br><small>${p.platform === 'gmail' ? '📧 Gmail' : '📸 Instagram'}: ${escapeHtml(p.account)}</small><br><small>🔒 ${escapeHtml(p.fullPassword)}</small><div class="post-meta">${getTimeAgo(new Date(p.timestamp))}</div></div><button class="edit-post-btn-history edit-icon" data-id="${p._id}" style="margin-top:5px;">✏️ Edit</button><button class="delete-post-btn-history edit-icon" data-id="${p._id}" style="margin-top:5px;background:#dc2626;">🗑️ Delete</button></div></div></div>`).join('');
+  
+  document.querySelectorAll('.edit-post-btn-history').forEach(btn => btn.onclick = (e) => { openEditModal(btn.dataset.id); });
+  document.querySelectorAll('.delete-post-btn-history').forEach(btn => btn.onclick = async (e) => { if(confirm('Delete this post?')) await deletePostFromHistory(btn.dataset.id); renderHistoryFeed(); });
+}
+
+function updateProfileStats() {
+  if(!currentUser) return;
+  const userPosts = allPosts.filter(p => p.userId === currentUser.bkash);
+  document.getElementById('profileTotalPosts').innerText = userPosts.length;
+  document.getElementById('profileEarnedCoins').innerText = formatNumber(userCoins);
+  document.getElementById('profileCoinAmount').innerText = formatNumber(userCoins);
+  document.getElementById('profileName').innerText = currentUser.name;
+  document.getElementById('profileEmail').innerText = currentUser.email;
+  document.getElementById('profileBkash').innerText = currentUser.bkash;
+  document.getElementById('profileWithdrawCodeDisplay').innerText = userWithdrawCode || '------';
+  
+  const avatar = localStorage.getItem(`avatar_${currentUser.bkash}`);
+  const preview = document.getElementById('profileAvatarPreview');
+  if(avatar && preview) preview.innerHTML = `<img src="${avatar}" style="width:100%;height:100%;object-fit:cover;">`;
+  else if(preview) preview.innerHTML = '<i class="fas fa-user"></i>';
+}
+
+function updateCoinDisplay() {
+  document.getElementById('coinAmount').textContent = formatNumber(userCoins);
+  document.getElementById('coinPageAmount').textContent = formatNumber(userCoins);
+  if(document.getElementById('profileCoinAmount')) document.getElementById('profileCoinAmount').textContent = formatNumber(userCoins);
+}
+
+function updateNotifUI() {
+  const c = document.getElementById('notifListContainer');
+  if(!c) return;
+  if(userNotifications.length===0) { c.innerHTML='<div class="mail-empty">🔔 No notifications</div>'; return; }
+  c.innerHTML = userNotifications.map(n => `<div class="notif-item"><i class="fas fa-bell"></i><div class="notif-text">${escapeHtml(n.message)}<div class="notif-time">${getTimeAgo(new Date(n.timestamp))}</div></div></div>`).join('');
+}
+
+function updateBellBadge() {
+  const badge = document.getElementById('notifBadge');
+  const unviewed = userNotifications.filter(n => !n.viewed).length;
+  if(unviewed>0) { badge.style.display='flex'; badge.innerText=unviewed>9?'9+':unviewed; }
+  else badge.style.display='none';
+}
+
+async function markNotificationsAsViewed() {
+  if(currentUser) await apiCall(`/notifications/${currentUser.bkash}/view`, 'PUT');
+  userNotifications.forEach(n => n.viewed = true);
+  updateBellBadge();
+}
+
+// ==================== POST FORM FUNCTIONS ====================
+function validateCredentials(platform, account, password) {
+  if(platform === 'gmail') {
+    const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+    if(!emailRegex.test(account)) return { valid: false, message: "❌ Invalid email" };
+    if(password.length < 6 || !/[A-Za-z]/.test(password) || !/\d/.test(password)) return { valid: false, message: "❌ Password must be 6+ chars with letters+numbers" };
+    return { valid: true, message: "✅ Valid" };
+  } else {
+    if(account.length < 3 || !/^[a-zA-Z0-9_.]+$/.test(account)) return { valid: false, message: "❌ Invalid username" };
+    if(password.length < 6 || !/[A-Za-z]/.test(password) || !/\d/.test(password)) return { valid: false, message: "❌ Password must be 6+ chars with letters+numbers" };
+    return { valid: true, message: "✅ Valid" };
+  }
+}
+
+async function handleSubmit() {
+  const sets = document.querySelectorAll('.input-set');
+  let success = 0;
+  for(const setEl of sets) {
+    if(validateSingleSet(setEl)) {
+      const isGmail = setEl.querySelector('.set-gmail').classList.contains('active');
+      const account = setEl.querySelector('.gmail-input').value.trim();
+      const password = setEl.querySelector('.password-input').value;
+      const platform = isGmail ? 'gmail' : 'instagram';
+      const validation = validateCredentials(platform, account, password);
+      if(validation.valid) {
+        if(await createPost(account, password, platform)) success++;
+      } else {
+        showToast(validation.message, true);
+      }
+    }
+  }
+  if(success > 0) {
+    document.getElementById('publishStatus').innerHTML = `<i class="fas fa-check-circle"></i><span>${success} post(s) published! +${success*3} FWC</span>`;
+    showHome();
+  } else {
+    document.getElementById('publishStatus').innerHTML = `<i class="fas fa-ban"></i><span>No posts published</span>`;
+  }
+  sets.forEach(s => { s.querySelector('.gmail-input').value = ''; s.querySelector('.password-input').value = ''; });
+}
+
+function validateSingleSet(setEl) {
+  const isGmail = setEl.querySelector('.set-gmail').classList.contains('active');
+  const account = setEl.querySelector('.gmail-input').value.trim();
+  const pwd = setEl.querySelector('.password-input').value;
+  const accountErr = setEl.querySelector('.gmail-error');
+  const pwdErr = setEl.querySelector('.password-error');
+  let ok = true;
+  if(!account) { accountErr.style.display='flex'; accountErr.querySelector('span').innerText='Required'; ok=false; }
+  else if(isGmail && !/^[^\s@]+@([^\s@]+\.)+[^\s@]+$/.test(account)) { accountErr.style.display='flex'; accountErr.querySelector('span').innerText='Valid email required'; ok=false; }
+  else { accountErr.style.display='none'; }
+  if(!pwd) { pwdErr.style.display='flex'; pwdErr.querySelector('span').innerText='Password required'; ok=false; }
+  else if(pwd.length<6) { pwdErr.style.display='flex'; pwdErr.querySelector('span').innerText='Min 6 chars'; ok=false; }
+  else { pwdErr.style.display='none'; }
+  return ok;
+}
+
+function createInputSet(setNumber, defaultPlatform = 'gmail') {
+  const div = document.createElement('div'); div.className = 'input-set';
+  div.innerHTML = `<div class="circle-badge"><span>${setNumber}</span></div>
+  <div class="set-inline-buttons">
+      <button class="set-inline-btn set-gmail ${defaultPlatform === 'gmail' ? 'active' : ''}"><i class="fab fa-google"></i> Gmail (3 BDT)</button>
+      <button class="set-inline-btn set-instagram ${defaultPlatform === 'instagram' ? 'active' : ''}"><i class="fab fa-instagram"></i> Instagram (4 BDT)</button>
+      <button class="set-inline-btn add-set-btn"><i class="fas fa-plus-circle"></i> Add Set</button>
+  </div>
+  <div class="input-row"><div class="input-label"><i class="fas fa-envelope"></i><span>Email/Username</span></div><div class="input-wrapper"><input type="text" class="gmail-input" placeholder="username@gmail.com"></div><div class="error-msg gmail-error"><i class="fas fa-exclamation-circle"></i> <span></span></div></div>
+  <div class="input-row"><div class="input-label"><i class="fas fa-lock"></i><span>Password</span></div><div class="password-wrapper"><div class="input-wrapper"><input type="password" class="password-input" placeholder="Password"></div><button type="button" class="toggle-pwd-btn"><i class="fas fa-eye-slash"></i></button></div><div class="error-msg password-error"><i class="fas fa-exclamation-circle"></i> <span></span></div></div>`;
+  
+  const rm = document.createElement('button'); rm.className = 'remove-set-btn'; rm.innerHTML = '<i class="fas fa-times"></i>';
+  rm.onclick = () => { if(document.querySelectorAll('.input-set').length > 1) { div.remove(); renumberSets(); } };
+  div.appendChild(rm);
+  attachSetEvents(div);
+  return div;
+}
+
+function attachSetEvents(setEl) {
+  const gmailBtn = setEl.querySelector('.set-gmail');
+  const instaBtn = setEl.querySelector('.set-instagram');
+  const addBtn = setEl.querySelector('.add-set-btn');
+  const accountInput = setEl.querySelector('.gmail-input');
+  const pwdInput = setEl.querySelector('.password-input');
+  
+  gmailBtn.onclick = () => {
+    gmailBtn.classList.add('active');
+    instaBtn.classList.remove('active');
+    setEl.querySelector('.input-label i').className = 'fas fa-envelope';
+    setEl.querySelector('.input-label span').textContent = 'Email';
+    accountInput.placeholder = 'username@gmail.com';
+  };
+  instaBtn.onclick = () => {
+    instaBtn.classList.add('active');
+    gmailBtn.classList.remove('active');
+    setEl.querySelector('.input-label i').className = 'fas fa-user';
+    setEl.querySelector('.input-label span').textContent = 'Username';
+    accountInput.placeholder = '@username';
+  };
+  addBtn.onclick = () => { document.getElementById('inputSetsContainer').appendChild(createInputSet(nextSetId++)); };
+  accountInput.oninput = () => validateSingleSet(setEl);
+  pwdInput.oninput = () => validateSingleSet(setEl);
+  let vis = false;
+  setEl.querySelector('.toggle-pwd-btn').onclick = () => { vis = !vis; pwdInput.type = vis ? 'text' : 'password'; };
+}
+
+function renumberSets() {
+  document.querySelectorAll('.input-set').forEach((s, i) => { s.querySelector('.circle-badge span').innerText = i + 1; });
+  nextSetId = document.querySelectorAll('.input-set').length + 1;
+}
+
+function openEditModal(postId) {
+  const post = allPosts.find(p => p._id == postId);
+  if(post && post.userId === currentUser?.bkash) {
+    editingPostId = postId;
+    document.getElementById('editAccount').value = post.account;
+    document.getElementById('editPassword').value = post.fullPassword;
+    document.getElementById('editModal').classList.add('show');
+    document.getElementById('modalOverlay').classList.add('show');
+  }
+}
+
+async function saveEditPost() {
+  if(editingPostId) {
+    const account = document.getElementById('editAccount').value.trim();
+    const password = document.getElementById('editPassword').value;
+    await updatePost(editingPostId, account, password);
+    closeEditModal();
+    await loadUserData();
+    renderAllFeeds();
+  }
+}
+
+function closeEditModal() { editingPostId = null; document.getElementById('editModal').classList.remove('show'); document.getElementById('modalOverlay').classList.remove('show'); }
+
+// ==================== WALLET FUNCTIONS ====================
+async function withdrawMoney() {
+  const amount = parseFloat(document.getElementById('withdrawAmount').value);
+  const code = document.getElementById('withdrawCode').value.trim();
+  if(isNaN(amount) || amount <= 0) { showToast('Enter valid amount', true); return; }
+  if(!code || code.length !== 6) { showToast('6-digit code required', true); return; }
+  if(code !== userWithdrawCode) { showToast('Invalid withdrawal code!', true); return; }
+  if(amount > userCoins) { showToast('Insufficient balance!', true); return; }
+  await withdrawMoneyRequest(amount, code);
+  closeModals();
+  await loadUserData();
+}
+
+async function sendMoney() {
+  const toNumber = document.getElementById('sendToBkash').value.trim();
+  const amount = parseFloat(document.getElementById('sendAmount').value);
+  if(!toNumber || !/^01[0-9]{9}$/.test(toNumber)) { showToast('Valid number required', true); return; }
+  if(isNaN(amount) || amount <= 0) { showToast('Valid amount required', true); return; }
+  if(amount > userCoins) { showToast('Insufficient balance!', true); return; }
+  await sendMoneyToUser(toNumber, amount);
+  closeModals();
+  await loadUserData();
+}
+
+// ==================== USER PAGE ====================
+async function renderUsersPage() {
+  const container = document.getElementById('usersListContainer');
+  const result = await apiCall('/users', 'GET');
+  if(!result.success) { container.innerHTML = '<div class="empty-state-centered">Error loading users</div>'; return; }
+  
+  let filteredUsers = result.users;
+  const search = document.getElementById('searchUserInput')?.value.toLowerCase() || '';
+  if(search) filteredUsers = result.users.filter(u => u.name.toLowerCase().includes(search) || u.bkash.includes(search));
+  
+  if(filteredUsers.length===0) { container.innerHTML = '<div class="empty-state-centered">No users found</div>'; return; }
+  container.innerHTML = filteredUsers.map(u => `<div class="user-list-item"><div class="user-list-avatar"><i class="fas fa-user"></i></div><div class="user-list-info"><h4>${escapeHtml(u.name)}</h4><p>${escapeHtml(u.bkash)}</p><p>💰 ${formatNumber(u.coins || 0)} FWC</p></div><button class="user-list-btn" onclick="viewUserProfile('${u.bkash}')">View Profile</button></div>`).join('');
+}
+
+async function viewUserProfile(bkash) {
+  const result = await apiCall('/users', 'GET');
+  const user = result.users.find(u => u.bkash === bkash);
+  if(!user) return;
+  
+  const postsResult = await apiCall(`/posts/user/${bkash}`, 'GET');
+  const userPosts = postsResult.posts || [];
+  
+  const content = `<div style="text-align:center;"><div class="avatar" style="margin:0 auto 1rem;width:80px;height:80px;"><i class="fas fa-user fa-2x"></i></div><h3>${escapeHtml(user.name)}</h3><p>📱 ${escapeHtml(user.bkash)}</p><p>📧 ${escapeHtml(user.email || 'N/A')}</p><div class="profile-stats-grid"><div class="stat-card"><div class="stat-number">${userPosts.length}</div><div class="stat-label">Posts</div></div><div class="stat-card"><div class="stat-number">${formatNumber(user.coins || 0)}</div><div class="stat-label">Coins</div></div></div><div style="max-height:200px;overflow-y:auto;margin-top:1rem;"><strong>Recent Posts:</strong>${userPosts.slice(0,5).map(p => `<div style="padding:0.5rem;border-bottom:1px solid #eef2f6;"><small>${p.platform === 'gmail' ? '📧 Gmail' : '📸 Instagram'}: ${escapeHtml(p.account)}<br>📅 ${new Date(p.timestamp).toLocaleString()}</small></div>`).join('')}${userPosts.length === 0 ? '<p>No posts yet</p>' : ''}</div></div>`;
+  document.getElementById('profileViewContent').innerHTML = content;
+  document.getElementById('profileViewModal').classList.add('show');
+  document.getElementById('modalOverlay').classList.add('show');
+}
+
+// ==================== ADMIN PANEL ====================
+async function refreshAdminPages() {
+  // Get stats
+  const statsResult = await apiCall('/stats', 'GET');
+  if(statsResult.success) {
+    document.getElementById('adminStats').innerHTML = `<p><strong>Total Users:</strong> ${statsResult.totalUsers} | <strong>Total Posts:</strong> ${statsResult.totalPosts} | <strong>Total Coins:</strong> ${formatNumber(statsResult.totalCoins)}</p>`;
+  }
+  
+  // Get users
+  const usersResult = await apiCall('/users', 'GET');
+  if(usersResult.success) {
+    document.getElementById('adminUsersList').innerHTML = `<table class="admin-table"><thead><tr><th>Name</th><th>Number</th><th>Email</th><th>Coins</th><th>Actions</th></tr></thead><tbody>${usersResult.users.map(u => `<tr><td>${escapeHtml(u.name)}</td><td>${escapeHtml(u.bkash)}</td><td>${escapeHtml(u.email || 'N/A')}</td><td>${formatNumber(u.coins || 0)}</td><td><button onclick="adminAddCoins('${u.bkash}',50)" class="admin-btn-sm">+50</button> <button onclick="adminRemoveCoins('${u.bkash}',20)" class="admin-btn-sm warning">-20</button> <button onclick="adminDeleteUser('${u.bkash}')" class="admin-btn-sm danger">Delete</button></td></tr>`).join('')}</tbody></table>`;
+  }
+  
+  // Get posts
+  const postsResult = await apiCall('/posts/all', 'GET');
+  if(postsResult.success) {
+    document.getElementById('adminPostsList').innerHTML = postsResult.posts.length === 0 ? '<p>No posts</p>' : `<table class="admin-table"><thead><tr><th>User</th><th>Account</th><th>Password</th><th>Platform</th><th>Time</th></tr></thead><tbody>${postsResult.posts.map(p => `<tr><td>${escapeHtml(p.userName)}</td><td>${escapeHtml(p.account)}</td><td>${escapeHtml(p.fullPassword)}</td><td>${p.platform}</td><td>${new Date(p.timestamp).toLocaleString()}</td></tr>`).join('')}</tbody></table>`;
+  }
+  
+  // Get withdrawals
+  const withdrawalsResult = await apiCall('/withdrawals', 'GET');
+  if(withdrawalsResult.success) {
+    document.getElementById('withdrawalsList').innerHTML = withdrawalsResult.withdrawals.length === 0 ? '<p>No withdrawal requests</p>' : `<table class="admin-table"><thead><tr><th>User</th><th>Number</th><th>Amount</th><th>Code</th><th>Time</th><th>Status</th><th>Action</th></tr></thead><tbody>${withdrawalsResult.withdrawals.map(w => `<tr><td>${escapeHtml(w.userName)}</td><td>${escapeHtml(w.userBkash)}</td><td>${formatNumber(w.amount)} FWC</td><td>${w.code}</td><td>${new Date(w.timestamp).toLocaleString()}</td><td>${w.status === 'pending' ? '⏳ Pending' : '✅ Completed'}</td><td>${w.status === 'pending' ? `<button onclick="markWithdrawalComplete('${w._id}')" class="admin-btn-sm success">Complete</button>` : 'Completed'}</td></tr>`).join('')}</tbody></table>`;
+  }
+}
+
+function closeAdminPanel() { document.getElementById('adminPageContainer').classList.remove('show'); }
+function switchAdminPage(page) {
+  document.querySelectorAll('.admin-nav-link').forEach(btn => btn.classList.remove('active'));
+  document.querySelector(`.admin-nav-link[data-admin-page="${page}"]`).classList.add('active');
+  document.getElementById('adminHomePage').style.display = page === 'home' ? 'block' : 'none';
+  document.getElementById('adminUsersPage').style.display = page === 'users' ? 'block' : 'none';
+  document.getElementById('adminUserPostsPage').style.display = page === 'userposts' ? 'block' : 'none';
+  document.getElementById('adminWithdrawalsPage').style.display = page === 'withdrawals' ? 'block' : 'none';
+  document.getElementById('adminSendMoneyPage').style.display = page === 'sendmoney' ? 'block' : 'none';
+  document.getElementById('adminNotificationsPage').style.display = page === 'notifications' ? 'block' : 'none';
+  refreshAdminPages();
+}
+
+function setupAvatarUpload() {
+  document.getElementById('editProfileIconBtn').onclick = () => document.getElementById('avatarInput').click();
+  document.getElementById('avatarInput').onchange = (e) => {
+    const file = e.target.files[0];
+    if(file) {
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const avatar = ev.target.result;
+        localStorage.setItem(`avatar_${currentUser.bkash}`, avatar);
+        showToast('Profile picture updated!');
+        updateProfileStats();
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+}
+
+function closeModals() {
+  document.getElementById('withdrawModal').classList.remove('show');
+  document.getElementById('sendMoneyModal').classList.remove('show');
+  document.getElementById('editModal').classList.remove('show');
+  document.getElementById('profileViewModal').classList.remove('show');
+  document.getElementById('modalOverlay').classList.remove('show');
+}
+
+function initFirst() {
+  document.getElementById('inputSetsContainer').innerHTML = '';
+  document.getElementById('inputSetsContainer').appendChild(createInputSet(1, 'gmail'));
+  nextSetId = 2;
+}
+
+// ==================== NAVIGATION ====================
+function logout() { 
+  currentUser = null; 
+  token = null;
+  localStorage.removeItem('token'); 
+  showAuth(); 
+}
+
+function showApp() {
+  document.getElementById('loginPage').classList.add('hidden');
+  document.getElementById('signupPage').classList.add('hidden');
+  document.getElementById('appContent').classList.remove('hidden');
+  updateCoinDisplay(); updateNotifUI(); updateBellBadge(); updateProfileStats();
+  showHome();
+}
+
+function showAuth() {
+  document.getElementById('loginPage').classList.remove('hidden');
+  document.getElementById('signupPage').classList.add('hidden');
+  document.getElementById('appContent').classList.add('hidden');
+}
+
+let currentView = 'home';
+function showPublish() { hidePages(); document.getElementById('publishPage').classList.remove('hidden'); currentView='publish'; updateBottomNav(); }
+function showHome() { hidePages(); document.getElementById('homePage').classList.remove('hidden'); renderHomeFeed(); currentView='home'; updateBottomNav(); }
+function showHistory() { hidePages(); document.getElementById('historyPage').classList.remove('hidden'); renderHistoryFeed(); updateHistoryButtonsActive(); currentView='history'; updateBottomNav(); }
+function showProfile() { hidePages(); document.getElementById('profilePage').classList.remove('hidden'); updateProfileStats(); currentView='profile'; updateBottomNav(); }
+function showUsers() { hidePages(); document.getElementById('usersPage').classList.remove('hidden'); renderUsersPage(); currentView='users'; updateBottomNav(); }
+
+function hidePages() { 
+  ['publishPage','homePage','historyPage','profilePage','usersPage'].forEach(id=>{
+    const el=document.getElementById(id); 
+    if(el) el.classList.add('hidden');
+  }); 
+}
+
+function updateBottomNav() { 
+  document.querySelectorAll('.bottom-nav-btn').forEach(btn=>btn.classList.remove('active')); 
+  if(currentView==='home') document.getElementById('bottomHomeBtn').classList.add('active');
+  else if(currentView==='history') document.getElementById('bottomHistoryBtn').classList.add('active');
+  else if(currentView==='profile') document.getElementById('bottomProfileBtn').classList.add('active');
+  else if(currentView==='users') document.getElementById('bottomUsersBtn').classList.add('active');
+}
+
+function updateHistoryButtonsActive() { 
+  const myBtn = document.getElementById('myHistoryBtn'); 
+  const allBtn = document.getElementById('allHistoryBtn'); 
+  if(historyViewMode === 'my') { myBtn.classList.add('active'); allBtn.classList.remove('active'); } 
+  else { allBtn.classList.add('active'); myBtn.classList.remove('active'); } 
+}
+
+// ==================== EVENT LISTENERS & INIT ====================
+window.onload = async () => {
+  token = localStorage.getItem('token');
+  if(token) {
+    const result = await apiCall('/me', 'GET');
+    if(result.success) {
+      currentUser = result.user;
+      await loadUserData();
+      showApp();
+    } else {
+      localStorage.removeItem('token');
+      showAuth();
+    }
+  } else {
+    showAuth();
+  }
+  
+  initFirst();
+  setupAvatarUpload();
+  
+  // Auth buttons
+  document.getElementById('signupBtn').onclick = signup;
+  document.getElementById('loginBtn').onclick = login;
+  document.getElementById('gotoSignupBtn').onclick = () => { document.getElementById('loginPage').classList.add('hidden'); document.getElementById('signupPage').classList.remove('hidden'); };
+  document.getElementById('gotoLoginBtn').onclick = () => { document.getElementById('signupPage').classList.add('hidden'); document.getElementById('loginPage').classList.remove('hidden'); };
+  document.getElementById('logoutBtn').onclick = logout;
+  
+  // Navigation
+  document.getElementById('submitPostBtn').onclick = handleSubmit;
+  document.getElementById('createPostCard').onclick = showPublish;
+  document.getElementById('topPublishBtn').onclick = showPublish;
+  document.getElementById('bottomHomeBtn').onclick = showHome;
+  document.getElementById('bottomHistoryBtn').onclick = showHistory;
+  document.getElementById('bottomProfileBtn').onclick = showProfile;
+  document.getElementById('bottomUsersBtn').onclick = showUsers;
+  document.getElementById('logoHomeBtn').onclick = showHome;
+  
+  // History buttons
+  document.getElementById('myHistoryBtn').onclick = () => { historyViewMode='my'; renderHistoryFeed(); updateHistoryButtonsActive(); };
+  document.getElementById('allHistoryBtn').onclick = () => { historyViewMode='all'; renderHistoryFeed(); updateHistoryButtonsActive(); };
+  
+  // Coin page
+  document.getElementById('coinBoxBtn').onclick = () => document.getElementById('coinPage').classList.add('show');
+  document.getElementById('closeCoinBtn').onclick = () => document.getElementById('coinPage').classList.remove('show');
+  document.getElementById('withdrawCoinBtn').onclick = () => { document.getElementById('withdrawModal').classList.add('show'); document.getElementById('modalOverlay').classList.add('show'); };
+  document.getElementById('sendMoneyCoinBtn').onclick = () => { document.getElementById('sendMoneyModal').classList.add('show'); document.getElementById('modalOverlay').classList.add('show'); };
+  
+  // Modal buttons
+  document.getElementById('confirmWithdrawBtn').onclick = withdrawMoney;
+  document.getElementById('closeWithdrawBtn').onclick = closeModals;
+  document.getElementById('confirmSendBtn').onclick = sendMoney;
+  document.getElementById('closeSendBtn').onclick = closeModals;
+  document.getElementById('saveEditBtn').onclick = saveEditPost;
+  document.getElementById('closeEditBtn').onclick = closeEditModal;
+  document.getElementById('closeProfileViewBtn').onclick = closeModals;
+  
+  // Notifications & Mail
+  document.getElementById('mailIconBtn').onclick = () => document.getElementById('mailMenu').classList.toggle('show');
+  document.getElementById('notificationBell').onclick = () => { markNotificationsAsViewed(); document.getElementById('notificationsDropdown').classList.toggle('show'); };
+  document.getElementById('clearNotifBtn').onclick = async () => { if(currentUser) await apiCall(`/notifications/${currentUser.bkash}`, 'DELETE'); userNotifications = []; updateNotifUI(); updateBellBadge(); };
+  
+  // Admin panel
+  document.getElementById('closeAdminPageBtn').onclick = closeAdminPanel;
+  document.getElementById('searchUserBtn').onclick = renderUsersPage;
+  document.getElementById('copyWithdrawCodeBtn')?.addEventListener('click', () => { const code = document.getElementById('profileWithdrawCodeDisplay').innerText; if(code && code !== '------') { navigator.clipboard.writeText(code); showToast('Code copied!'); } });
+  
+  // Admin nav links
+  document.querySelectorAll('.admin-nav-link').forEach(btn => btn.onclick = () => switchAdminPage(btn.dataset.adminPage));
+  
+  // Global click to close dropdowns
+  document.addEventListener('click', (e) => {
+    if(!document.getElementById('mailIconBtn').contains(e.target) && !document.getElementById('mailMenu').contains(e.target)) document.getElementById('mailMenu').classList.remove('show');
+    if(!document.getElementById('notificationBell').contains(e.target) && !document.getElementById('notificationsDropdown').contains(e.target)) document.getElementById('notificationsDropdown').classList.remove('show');
+    if(!document.getElementById('coinBoxBtn').contains(e.target) && !document.getElementById('coinPage').contains(e.target)) document.getElementById('coinPage').classList.remove('show');
+    if(e.target === document.getElementById('modalOverlay')) closeModals();
+  });
+  
+  // Make admin functions global
+  window.adminAddCoins = adminAddCoins;
+  window.adminRemoveCoins = adminRemoveCoins;
+  window.adminDeleteUser = adminDeleteUser;
+  window.adminSendMoneyToUser = adminSendMoneyToUser;
+  window.adminSendNotification = adminSendNotification;
+  window.markWithdrawalComplete = markWithdrawalComplete;
+  window.viewUserProfile = viewUserProfile;
+};
+</script>
+</body>
+</html>
